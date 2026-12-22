@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
+  <defs>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E072EA"/><stop offset=".55" stop-color="#9B3FE0"/><stop offset="1" stop-color="#4A1596"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBD3F7"/><stop offset="1" stop-color="#D79BE6"/></linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F59BEF"/><stop offset="1" stop-color="#7B2BD4"/></linearGradient>
+    <clipPath id="c"><rect x="20" y="34" width="196" height="122" rx="16"/></clipPath>
+  </defs>
+  <g transform="rotate(-10 118 95)">
+    <rect x="20" y="34" width="196" height="122" rx="16" fill="url(#card)"/>
+    <g clip-path="url(#c)"><path d="M90 20l60 0-60 160h-60z" fill="url(#sheen)"/></g>
+    <rect x="20" y="34" width="196" height="122" rx="16" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
+    <rect x="38" y="62" width="34" height="26" rx="5" fill="url(#chip)"/>
+    <path d="M38 75h34M55 62v26M47 62v8M63 62v8M47 80v8M63 80v8" stroke="#9B3FE0" stroke-opacity=".5" stroke-width="1.2"/>
+    <g fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2.4" stroke-linecap="round"><path d="M84 66a12 12 0 0 1 0 18"/><path d="M90 61a19 19 0 0 1 0 28"/></g>
+    <g fill="#fff" opacity=".9">
+      <g><circle cx="42" cy="116" r="2.6"/><circle cx="50" cy="116" r="2.6"/><circle cx="58" cy="116" r="2.6"/><circle cx="66" cy="116" r="2.6"/></g>
+      <g><circle cx="84" cy="116" r="2.6"/><circle cx="92" cy="116" r="2.6"/><circle cx="100" cy="116" r="2.6"/><circle cx="108" cy="116" r="2.6"/></g>
+      <g><circle cx="126" cy="116" r="2.6"/><circle cx="134" cy="116" r="2.6"/><circle cx="142" cy="116" r="2.6"/><circle cx="150" cy="116" r="2.6"/></g>
+    </g>
+    <text x="168" y="120" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="13" fill="#fff">4242</text>
+    <rect x="40" y="134" width="64" height="6" rx="3" fill="#fff" opacity=".55"/>
+  </g>
+  <circle cx="196" cy="42" r="24" fill="#120c22" stroke="url(#ring)" stroke-width="3"/>
+  <path d="M185 42l8 8 15-16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -59,4 +59,41 @@
 
   const yr = $('#yr');
   if (yr) yr.textContent = new Date().getFullYear();
+
+  /* ---------- Copy-email buttons (any element with data-copy) ---------- */
+  document.addEventListener('click', async e => {
+    const btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    const label = btn.innerHTML;
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy);
+      btn.innerHTML = '<i class="bi bi-check2 me-1"></i> Copied';
+    } catch {
+      btn.innerHTML = '<i class="bi bi-x me-1"></i> Copy blocked';
+    }
+    setTimeout(() => btn.innerHTML = label, 1800);
+  });
+
+  /* ---------- Legal pages: highlight the current section in the index ---------- */
+  const toc = document.querySelectorAll('.legal-toc a');
+  if (toc.length && 'IntersectionObserver' in window) {
+    const byId = new Map([...toc].map(a => [a.getAttribute('href').slice(1), a]));
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        toc.forEach(a => a.classList.remove('is-active'));
+        const link = byId.get(e.target.id);
+        if (!link) return;
+        link.classList.add('is-active');
+        /* keep the current item visible inside the scrolling index */
+        const box = link.closest('ol');
+        if (box.scrollHeight > box.clientHeight) {
+          const top = link.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop, bottom = top + link.offsetHeight;
+          if (top < box.scrollTop + 40) box.scrollTo({top: top - 40, behavior: 'smooth'});
+          else if (bottom > box.scrollTop + box.clientHeight - 40) box.scrollTo({top: bottom - box.clientHeight + 40, behavior: 'smooth'});
+        }
+      });
+    }, {rootMargin: '-90px 0px -70% 0px'});
+    document.querySelectorAll('.legal h2[id]').forEach(h => io.observe(h));
+  }
 }

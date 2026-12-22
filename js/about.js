@@ -31,9 +31,9 @@
     {icon:'bi-briefcase', t:'Partnerships & integrations', mail:'support@mobtika.com'}
   ];
   const certs = [
-    {icon:'bi-shield-check', t:'GDPR'},
-    {icon:'bi-lock', t:'PCI-DSS'},
-    {icon:'bi-broadcast-pin', t:'Telco Standards'}
+    {logo:'gdpr', t:'GDPR'},
+    {logo:'pci-dss', t:'PCI-DSS'},
+    {logo:'telco', t:'Telco Standards'}
   ];
 
   /* ---------- Render ---------- */
@@ -56,21 +56,10 @@
         <span class="ico"><i class="bi ${c.icon}"></i></span>
         <span class="text-mute">${c.t.replace('&', '&amp;')}</span>
         <a class="mail" href="mailto:${c.mail}">${c.mail}</a>
-        <button type="button" class="btn btn-ghost btn-sm align-self-start" data-copy="${c.mail}"><i class="bi bi-copy me-1"></i> Copy email</button>
+        <button type="button" class="btn btn-ghost align-self-start" data-copy="${c.mail}"><i class="bi bi-copy me-1"></i> Copy email</button>
       </div>
     </div>`).join('');
 
-  $('#certs').innerHTML = certs.map(b => `<div class="badge-item"><i class="bi ${b.icon}"></i>${b.t}</div>`).join('');
+  $('#certs').innerHTML = certs.map(b => `<div class="badge-item"><img src="img/badges/${b.logo}.svg" alt="" width="40" height="40">${b.t}</div>`).join('');
 
-  /* Copy email buttons */
-  document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
-    const label = btn.innerHTML;
-    try {
-      await navigator.clipboard.writeText(btn.dataset.copy);
-      btn.innerHTML = '<i class="bi bi-check2 me-1"></i> Copied';
-    } catch {
-      btn.innerHTML = '<i class="bi bi-x me-1"></i> Copy blocked';
-    }
-    setTimeout(() => btn.innerHTML = label, 1800);
-  }));
 }

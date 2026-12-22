@@ -41,11 +41,11 @@
     {t:'Global publishers', v:'500+', w:84}
   ];
 
-  /* Decorative Font Awesome icon for each solution card */
+  /* Decorative illustration for each solution card (files in img/art/) */
   const art = {
-    pad: 'fa-solid fa-gamepad',
-    phone: 'fa-solid fa-crown',
-    card: 'fa-solid fa-credit-card'
+    pad: 'img/art/gamepad.svg',
+    phone: 'img/art/phone.svg',
+    card: 'img/art/card.svg'
   };
 
   /* ---------- Render ---------- */
@@ -56,7 +56,7 @@
         <h3>${s.title}</h3>
         <p>${s.text}</p>
         <span class="go"><i class="bi bi-arrow-right"></i></span>
-        <i class="art ${art[s.art]}" aria-hidden="true"></i>
+        <img class="art art-${s.art}" src="${art[s.art]}" alt="" loading="lazy">
       </a>
     </div>`).join('');
 
@@ -67,7 +67,7 @@
     <div class="col-md-6 col-lg-4 reveal">
       <div class="feat-cta">
         <div><h3 class="h4 fw-bold">Turn quality clicks into predictable earnings.</h3><p class="text-mute mb-0">Proprietary optimization technology, working for your traffic.</p></div>
-        <a href="#contact" class="btn btn-violet align-self-start"><i class="bi bi-play-fill me-1"></i> Become a Publisher</a>
+        <a href="signup.html" class="btn btn-violet align-self-start"><i class="bi bi-play-fill me-1"></i> Become a Publisher</a>
       </div>
     </div>`;
 
