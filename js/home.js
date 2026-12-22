@@ -56,7 +56,8 @@
         <h3>${s.title}</h3>
         <p>${s.text}</p>
         <span class="go"><i class="bi bi-arrow-right"></i></span>
-        <img class="art art-${s.art}" src="${art[s.art]}" alt="" loading="lazy">
+        <img class="art art-${s.art} art-on-dark" src="${art[s.art]}" alt="" loading="lazy">
+        <img class="art art-${s.art} art-on-light" src="${art[s.art].replace('.svg', '-light.svg')}" alt="" loading="lazy">
       </a>
     </div>`).join('');
 

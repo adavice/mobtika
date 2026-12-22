@@ -96,4 +96,23 @@
     }, {rootMargin: '-90px 0px -70% 0px'});
     document.querySelectorAll('.legal h2[id]').forEach(h => io.observe(h));
   }
+
+  /* ---------- Light / dark theme switch ---------- */
+  const themeBtn = document.getElementById('themeToggle');
+  if (themeBtn) {
+    const root = document.documentElement;
+    const sync = () => {
+      const light = root.getAttribute('data-bs-theme') === 'light';
+      const label = light ? 'Switch to dark theme' : 'Switch to light theme';
+      themeBtn.setAttribute('aria-label', label);
+      themeBtn.title = label;
+    };
+    sync();
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-bs-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-bs-theme', next);
+      try { localStorage.setItem('mobtika-theme', next); } catch (e) {}
+      sync();
+    });
+  }
 }

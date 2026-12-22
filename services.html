@@ -2,6 +2,7 @@
 <html lang="en" data-bs-theme="dark">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem("mobtika-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-bs-theme",t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Services — Mobtika</title>
 <meta name="claude:search" content="Services page of Mobtika, a performance marketing agency. It covers premium content supplied by feed, billing flows with a coverage table, compliance and anti-fraud, high-intent traffic, who benefits and fast facts. Dark purple Bootstrap 5 design.">
@@ -21,8 +22,11 @@
 <nav class="navbar navbar-expand-lg fixed-top" id="nav">
   <div class="container">
     <a class="navbar-brand" href="index.html" aria-label="Mobtika home">
-      <img src="img/logo.svg" alt="Mobtika" width="191" height="48">
+      <img class="logo-dark" src="img/logo.svg" alt="Mobtika" width="191" height="48"><img class="logo-light" src="img/logo-light.svg" alt="Mobtika" width="191" height="48">
     </a>
+    <button class="theme-toggle" type="button" id="themeToggle" aria-label="Switch to light theme" title="Switch to light theme">
+      <i class="bi bi-sun" aria-hidden="true"></i><i class="bi bi-moon-stars" aria-hidden="true"></i>
+    </button>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Open menu">
       <i class="bi bi-list"></i>
     </button>
@@ -172,7 +176,7 @@
   <div class="container">
     <div class="foot-top">
       <a class="navbar-brand" href="index.html" aria-label="Mobtika home">
-      <img src="img/logo.svg" alt="Mobtika" width="191" height="48">
+      <img class="logo-dark" src="img/logo.svg" alt="Mobtika" width="191" height="48"><img class="logo-light" src="img/logo-light.svg" alt="Mobtika" width="191" height="48">
     </a>
       <div class="foot-hq">
         <span class="foot-ico"><i class="bi bi-geo-alt"></i></span>
